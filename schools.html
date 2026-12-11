@@ -30,12 +30,12 @@
 
 <main class="page">
   <h1>For schools and IT</h1>
-  <p>PadLink runs on the teacher's own PC. There's no PadLink server, no account with us, and no analytics or tracking.</p>
+  <p>PadLink runs on the teacher's own computer: as PadLink for Windows, or as PadLink in a browser tab (Chrome or Edge, on a Chromebook, a Mac or a PC). There's no PadLink server holding classes, no account with us, and no analytics or tracking.</p>
 
   <h2>Student privacy</h2>
   <ul>
     <li>Students don't create accounts. They join with the lesson's code and pick their name from the teacher's class list.</li>
-    <li>Student boards, raised hands and poll answers are kept only in the PC's memory during the lesson, and are deleted when the class closes. The one exception: answers to questions the teacher prepared on a board's pages are kept on the PC (never sent anywhere), so each class can pick up where it left off, until the teacher clears them. The teacher's own paired iPad can keep a copy in PadLink Go, to read the results there; clearing them on the PC removes that copy too. They're never put in a board file.</li>
+    <li>Student boards, raised hands and poll answers are kept only in the memory of the teacher's computer during the lesson (the PadLink window, or the browser tab running PadLink), and are deleted when the class closes or that tab is closed. The one exception, in PadLink for Windows: answers to questions the teacher prepared on a board's pages are kept on the PC (never sent anywhere), so each class can pick up where it left off, until the teacher clears them. The teacher's own paired iPad can keep a copy in PadLink Go, to read the results there; clearing them on the PC removes that copy too. They're never put in a board file.</li>
     <li>Class lists hold names and, if the teacher chooses, a team and seat number. Nothing else.</li>
     <li>Google Drive: PadLink only gets the files the teacher picks, and never changes or shares anything in their Drive.</li>
   </ul>
@@ -45,6 +45,7 @@
   <ul>
     <li>On simple networks, the teacher's iPad and students' devices (Chromebooks, laptops or tablets, in any web browser) connect straight to the PC.</li>
     <li>Where they can't, <strong>Remote mode</strong> connects them straight to the PC, peer to peer and encrypted end to end (WebRTC, as in video calls). PadLink's small signaling server only introduces the two sides; it can't read or join the connection, because each device checks the PC's own key from the pairing code. Where a network blocks direct connections, an encrypted relay is used (TURN, including over port 443), still unreadable in between. No account or sign-in is needed. Settings → Connecting on the PC shows which way each device connected right now (direct or through the relay).</li>
+    <li><strong>PadLink in the browser</strong> always connects this way: the teacher's iPad and students' devices reach the teacher's browser tab peer to peer over WebRTC, through the same signaling server and relay, checked against that computer's own key.</li>
     <li>PCs that used Remote mode before November 2026 keep Microsoft's Dev Tunnels relay until a teacher switches in Settings → Connecting. Dev Tunnels runs over port 443 and needs a sign-in with a GitHub or Microsoft account.</li>
   </ul>
 
@@ -52,9 +53,14 @@
   <p><b>Students' devices and the teacher's iPad</b></p>
   <ul>
     <li><code>padlink-signal.getpadlink.workers.dev</code>, <code>stun.cloudflare.com</code> and <code>turn.cloudflare.com</code> (UDP 3478, TCP 443): Remote mode</li>
-    <li><code>padlink-app.github.io</code>: students' join page when they join through Remote mode</li>
+    <li><code>padlink-app.github.io</code>: students' join page when they join through Remote mode or PadLink in the browser</li>
     <li><code>*.devtunnels.ms</code>: Remote mode on PCs still set to Dev Tunnels</li>
     <li><code>padlink-app.github.io</code>: PadLink Go</li>
+  </ul>
+  <p><b>The teacher's computer, for PadLink in the browser</b></p>
+  <ul>
+    <li><code>padlink-app.github.io</code>: PadLink itself</li>
+    <li><code>padlink-signal.getpadlink.workers.dev</code>, <code>stun.cloudflare.com</code> and <code>turn.cloudflare.com</code> (UDP 3478, TCP 443): students and the iPad connecting</li>
   </ul>
   <p><b>The teacher's PC, for Remote mode</b> (outgoing connections only, port 443)</p>
   <ul>
