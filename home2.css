@@ -60,3 +60,35 @@
 /* Bands down the homepage: white and soft blue in turn; the hero and the PadLink Go band are the only colored ones,
    and the Go band fades in and out of the white around it instead of starting with a hard edge. */
 .go-band { background: linear-gradient(#fff, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0) 78%, #fff), linear-gradient(160deg, #E8FBF4 0%, #EAF5FF 70%); }
+
+/* Two ways to run PadLink: in the browser, or the Windows app. Two cards, then what each one does. */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn.ghost { background: #fff; color: var(--blue-dark); box-shadow: inset 0 0 0 2px var(--blue); }
+.btn.ghost:hover { background: #EEF6FF; }
+.btn .win-only { display: none; font-size: .8em; font-weight: 500; }
+.not-windows .btn .win-only { display: inline; }
+.ways-lead { text-align: center; color: var(--muted); max-width: 40em; margin: -8px auto 40px; }
+.ways-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.way { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; min-width: 0; }
+.way h3 { font-size: clamp(22px, 2.4vw, 28px); margin: 8px 0 10px; }
+.way p { color: var(--muted); margin: 0 0 16px; }
+.way .ticks { flex: 1; }
+.way .btn { align-self: flex-start; }
+.compare-wrap { margin-top: 32px; overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+.compare { width: 100%; border-collapse: collapse; font-size: 16px; }
+.compare caption { text-align: left; padding: 18px 20px 6px; font: 600 18px Poppins, system-ui, sans-serif; color: var(--navy); }
+.compare th, .compare td { padding: 12px 20px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.compare thead th { font: 600 15px Poppins, system-ui, sans-serif; color: var(--navy); border-top: 0; }
+.compare tbody th { font-weight: 500; color: var(--ink); width: 40%; }
+.compare td.y { color: #3E8E12; font-weight: 700; }
+.compare td.n { color: var(--muted); }
+.compare td.soon { color: #B26A00; font-weight: 600; }
+@media (max-width: 900px) {
+  .ways-cards { grid-template-columns: minmax(0, 1fr); }
+  .hero-actions { justify-content: center; }
+}
+@media (max-width: 640px) {
+  .compare { font-size: 15px; }
+  .compare th, .compare td { padding: 10px 12px; }
+  .compare tbody th { width: auto; min-width: 9em; }
+}

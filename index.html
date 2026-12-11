@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PadLink: your classroom tools in one free app</title>
-<meta name="description" content="A free Windows whiteboard made by a teacher. Control it from your iPad or iPhone; students join from any web browser. No accounts, no subscription.">
+<meta name="description" content="A free classroom whiteboard made by a teacher. Run it in Chrome or Edge on any classroom computer, or install PadLink for Windows. Control it from your iPad or iPhone; students join from any web browser. No accounts, no subscription.">
 <meta property="og:title" content="PadLink: Your classroom tools in one free app">
-<meta property="og:description" content="Made by a teacher. A classroom whiteboard you control from your iPad, and students join from any web browser. Free, no accounts.">
+<meta property="og:description" content="Made by a teacher. A classroom whiteboard on any computer, controlled from your iPad, and students join from any web browser. Free, no accounts.">
 <meta property="og:url" content="https://getpadlink.com/">
 <meta property="og:site_name" content="PadLink">
 <meta property="og:type" content="website">
@@ -19,12 +19,17 @@
 <link rel="icon" href="favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://getpadlink.com/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PadLink", "url": "https://getpadlink.com/", "description": "A free Windows whiteboard made by a teacher. Control it from your iPad or iPhone; students join from any web browser. No accounts, no subscription.", "applicationCategory": "EducationalApplication", "operatingSystem": "Windows 10, Windows 11", "image": "https://getpadlink.com/img/share.png", "downloadUrl": "https://github.com/Larogoth/PadLink-releases/releases/latest/download/PadLink.zip", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PadLink", "url": "https://getpadlink.com/", "description": "A free classroom whiteboard made by a teacher. Run it in Chrome or Edge on any classroom computer, or install PadLink for Windows. Control it from your iPad or iPhone; students join from any web browser. No accounts, no subscription.", "applicationCategory": "EducationalApplication", "operatingSystem": "Windows 10, Windows 11, ChromeOS, macOS (in Chrome or Edge)", "image": "https://getpadlink.com/img/share.png", "downloadUrl": "https://github.com/Larogoth/PadLink-releases/releases/latest/download/PadLink.zip", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="home2.css">
 <script>
-  // An iPad, iPhone, Android or Chromebook gets "Send this to my PC" instead of the Windows download (iPadOS says it's a Mac)
-  (() => { const ua = navigator.userAgent; if (/iPhone|iPad|iPod|Android|CrOS/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('is-device'); })();
+  // An iPad, iPhone or Android device gets "Send this to my computer" instead (iPadOS says it's a Mac). A computer that
+  // isn't Windows (a Chromebook, a Mac) gets the browser version first, with the Windows download marked Windows only.
+  (() => {
+    const ua = navigator.userAgent, cl = document.documentElement.classList;
+    if (/iPhone|iPad|iPod|Android/i.test(ua) && !/CrOS/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) cl.add('is-device');
+    else if (!/Windows/.test(ua)) cl.add('not-windows');
+  })();
 </script>
 </head>
 <body>
@@ -33,6 +38,7 @@
   <div class="wrap">
     <a href="./"><img src="img/padlink-logo.png" alt="PadLink"></a>
     <nav>
+      <a class="wide" href="#ways">Browser or Windows</a>
       <a class="wide" href="#see">See it work</a>
       <a class="wide" href="#how">How it works</a>
       <a class="wide" href="#go">PadLink Go</a>
@@ -47,15 +53,16 @@
   <div class="wrap hero2-grid">
     <div class="hero2-text">
       <h1>Your classroom tools, <span>together in one free app</span></h1>
-      <p>Made by a teacher. The whiteboard runs on your classroom PC, and your iPad or iPhone controls it from anywhere in the room. Students join from any device with a web browser.</p>
-      <div class="pc-only">
-        <a class="btn primary" href="https://github.com/Larogoth/PadLink-releases/releases/latest/download/PadLink.zip">⬇ Download for Windows</a>
+      <p>Made by a teacher. Run the whiteboard on your classroom computer, right in Chrome or Edge, or install PadLink for Windows for the whole toolkit. Your iPad or iPhone controls it from anywhere in the room, and students join from any device with a web browser.</p>
+      <div class="pc-only hero-actions">
+        <a class="btn primary" href="https://padlink-app.github.io">Open PadLink in your browser</a>
+        <a class="btn ghost" href="https://github.com/Larogoth/PadLink-releases/releases/latest/download/PadLink.zip">⬇ Download for Windows<small class="win-only"> (Windows PCs only)</small></a>
       </div>
       <div class="phone-only">
-        <button class="btn primary" id="share" type="button">📤 Send this to my PC</button>
-        <div class="hint">PadLink runs on your Windows PC. Open <b>getpadlink.com</b> there to download it.</div>
+        <button class="btn primary" id="share" type="button">📤 Send this to my computer</button>
+        <div class="hint">PadLink runs on your classroom computer. Open <b>getpadlink.com</b> there. On this device, <a href="#go">PadLink Go</a> is the part for you.</div>
       </div>
-      <div class="facts"><b>Free</b> · No accounts · No subscription · Windows 10 and 11</div>
+      <div class="facts"><b>Free</b> · No accounts · No subscription · Chromebook, Mac or Windows</div>
     </div>
     <figure class="stage">
       <picture>
@@ -67,10 +74,61 @@
   </div>
 </section>
 
+<section id="ways" class="ways soft">
+  <div class="wrap">
+    <h2>Two ways to run PadLink</h2>
+    <p class="ways-lead">Both are free, both work with PadLink Go on your iPad, and students join either one the same way. Start in the browser; add the Windows app when you want the computer itself in your hands too.</p>
+    <div class="ways-cards">
+      <article class="way">
+        <span class="eyebrow">In your browser <b class="new">New</b></span>
+        <h3>PadLink on any computer</h3>
+        <p>Open it in Chrome or Edge on a Chromebook, a Mac or a PC. Nothing to install, and no admin rights. Install it as an app from the browser if you like.</p>
+        <ul class="ticks">
+          <li>The whiteboard, pages, PDFs and math tools</li>
+          <li>Draw on it from your iPad with PadLink Go</li>
+          <li>Students join with a code; they watch you, or work on their own copies of your pages</li>
+          <li>Timer and Pick at random</li>
+        </ul>
+        <a class="btn primary small" href="https://padlink-app.github.io">Open PadLink in your browser</a>
+      </article>
+      <article class="way">
+        <span class="eyebrow">For Windows</span>
+        <h3>PadLink for Windows</h3>
+        <p>Everything the browser version does, plus the parts that need the computer itself. One download for Windows 10 and 11, no installer.</p>
+        <ul class="ticks">
+          <li>Control the PC from your iPad: the mouse, the keyboard, and its screen on your iPad</li>
+          <li>Write over any app or website, and the ink stays put when you scroll</li>
+          <li>Polls, every student's board on one screen, teams, the class wall, Raise hand</li>
+          <li>The timer and the name picked float over any app on the PC</li>
+        </ul>
+        <a class="btn ghost small" href="https://github.com/Larogoth/PadLink-releases/releases/latest/download/PadLink.zip">⬇ Download for Windows</a>
+      </article>
+    </div>
+    <div class="compare-wrap">
+      <table class="compare">
+        <caption>What each one does</caption>
+        <thead><tr><th scope="col"></th><th scope="col">In your browser</th><th scope="col">PadLink for Windows</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Runs on</th><td>Chromebook, Mac or PC, in Chrome or Edge</td><td>Windows 10 and 11</td></tr>
+          <tr><th scope="row">To start</th><td>Open the page: nothing to install</td><td>Download and open: no installer, no admin rights</td></tr>
+          <tr><th scope="row">Whiteboard, pages, PDFs, math tools</th><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Draw on it from your iPad (PadLink Go)</th><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Timer and Pick at random</th><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Students join; Follow me, Send my page, their own pace</th><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Polls, every student's board, teams, class wall, Raise hand</th><td class="soon">Coming soon</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Control the computer from your iPad, see its screen</th><td class="n">Windows only</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Write over any app or website</th><td class="n">Windows only</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Where the class lives</th><td>In the browser tab, while it's open</td><td>In PadLink on the PC, while it's open</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <section id="see" class="see">
   <div class="wrap">
     <h2>See it in a real lesson</h2>
-    <p class="see-lead">Every clip below is PadLink itself, running a Moon phases lesson with a class of twelve.</p>
+    <p class="see-lead">Every clip below is PadLink itself, running a Moon phases lesson with a class of twelve. Polls and every student's board are in PadLink for Windows today, and on their way to the browser.</p>
 
     <article class="feature">
       <div class="feature-text">
@@ -100,7 +158,7 @@
         <ul class="ticks">
           <li>Students join with a code and tap their name: no accounts</li>
           <li>Let them draw, or have them watch you</li>
-          <li>Their work stays on your PC and is deleted when you close the class</li>
+          <li>Their work stays on your classroom computer and is deleted when you close the class</li>
         </ul>
         <a class="more" href="guide/students.html">How student boards work →</a>
       </div>
@@ -169,8 +227,8 @@
   <div class="wrap">
     <h2>How it works</h2>
     <div class="steps">
-      <div class="step"><div><h3>Open PadLink on your PC</h3><p>No installer, no admin rights.</p></div></div>
-      <div class="step"><div><h3>Scan the code with your iPad</h3><p>Click Allow on the PC. After that, it reconnects by itself.</p></div></div>
+      <div class="step"><div><h3>Open PadLink on the classroom computer</h3><p>In Chrome or Edge, or the Windows app. No installer, no admin rights.</p></div></div>
+      <div class="step"><div><h3>Scan the code with your iPad</h3><p>Click Allow on the computer. After that, it reconnects by itself.</p></div></div>
       <div class="step"><div><h3>Students join in a web browser</h3><p>On a Chromebook, laptop or tablet: nothing to install. They tap their name, and you let them in.</p></div></div>
     </div>
   </div>
@@ -181,12 +239,12 @@
     <div class="go-text">
       <img class="go-logo" src="img/padlink-go-logo.png" alt="PadLink Go">
       <h2>Plan lessons anywhere, on your iPad or iPhone</h2>
-      <p class="go-lead">PadLink Go is the whiteboard in your pocket. Build tomorrow's boards on the couch or the bus, even with no internet, then send them to your classroom PC.</p>
+      <p class="go-lead">PadLink Go is the whiteboard in your pocket. Build tomorrow's boards on the couch or the bus, even with no internet, then send them to your classroom computer. In class, it's how you write on the board from anywhere in the room.</p>
       <ul class="go-points">
         <li><span>✏️</span>The same tools as the classroom whiteboard</li>
         <li><span>📄</span>Add PDFs, photos and Google Drive files</li>
         <li><span>✈️</span>Works offline, with no internet</li>
-        <li><span>📤</span>One tap sends a board to your PC</li>
+        <li><span>📤</span>One tap sends a board to your classroom computer</li>
       </ul>
       <div class="go-actions">
         <a class="btn go go-open" href="https://padlink-app.github.io">Open PadLink Go</a>
@@ -200,10 +258,10 @@
           <button class="go-copy" id="goCopy" type="button">📋 Copy the link</button> <span class="go-addr">padlink-app.github.io</span>
         </div>
       </div>
-      <p class="go-note go-note-device">Free, with nothing to install from the App Store. Tap <b>Open PadLink Go</b>, then in Safari tap Share → <b>Add to Home Screen</b> to keep it there. It sends boards to PadLink on your classroom PC.</p>
-      <p class="go-note go-note-pc" hidden>Free, with nothing to install from the App Store. PadLink Go is for your iPad or iPhone: once it's open there, tap Share → <b>Add to Home Screen</b> to keep it. It sends boards to PadLink on your classroom PC.</p>
+      <p class="go-note go-note-device">Free, with nothing to install from the App Store. Tap <b>Open PadLink Go</b>, then in Safari tap Share → <b>Add to Home Screen</b> to keep it there. It sends boards to PadLink on your classroom computer.</p>
+      <p class="go-note go-note-pc" hidden>Free, with nothing to install from the App Store. PadLink Go is for your iPad or iPhone: once it's open there, tap Share → <b>Add to Home Screen</b> to keep it. On this computer, <a href="https://padlink-app.github.io">open PadLink in your browser</a> for the classroom whiteboard.</p>
     </div>
-    <img class="go-shot" src="img/go-ipad.png" alt="PadLink Go on an iPad, with a Moon phases lesson ready to send to the classroom PC" loading="lazy">
+    <img class="go-shot" src="img/go-ipad.png" alt="PadLink Go on an iPad, with a Moon phases lesson ready to send to the classroom computer" loading="lazy">
   </div>
 </section>
 
@@ -218,11 +276,12 @@
     <h2>Questions</h2>
     <div class="faq">
       <details><summary>Is it really free?</summary><p>Yes. No subscription, no ads, no paid version. If it helps your class, you're welcome to buy me a coffee, but you never have to.</p></details>
-      <details><summary>What do I need?</summary><p>A Windows 10 or 11 PC (usually the one on your projector) and an iPad or iPhone. An Apple Pencil is great but optional. Students need a Chromebook, laptop or tablet with a web browser: nothing to install. PadLink itself needs Windows; it doesn't run on a Mac or Chromebook.</p></details>
-      <details><summary>Do students need accounts?</summary><p>No. They join with a code and tap their name. Their work stays on your PC and is deleted when you close the class.</p></details>
+      <details><summary>What do I need?</summary><p>The computer on your projector: a Chromebook, Mac or PC with Chrome or Edge, or a Windows 10 or 11 PC for PadLink for Windows. An iPad or iPhone to draw from is great but optional, and so is an Apple Pencil. Students need a Chromebook, laptop or tablet with a web browser: nothing to install.</p></details>
+      <details><summary>Browser or Windows: which should I use?</summary><p>On a Chromebook or a Mac, the browser. On a Windows PC, start with either: the browser has the whiteboard, your iPad and students following your lesson; the Windows app adds controlling the PC from your iPad, writing over any app, and the rest of the class tools. Your boards and class lists move between them as files. <a href="#ways">What each one does</a></p></details>
+      <details><summary>Do students need accounts?</summary><p>No. They join with a code and tap their name. Their work stays on your classroom computer and is deleted when you close the class.</p></details>
       <details><summary>Why add PadLink Go to the Home Screen?</summary><p>Opened in a Safari tab, PadLink Go needs the internet, and Safari may clear its boards if you don't open it for about a week. Opened from its Home Screen icon, it works with no internet and keeps your boards. In Safari, tap Share → <b>Add to Home Screen</b>, then always open it from there. (Boards made in a Safari tab stay separate from the Home Screen app's.) <a href="guide/planning.html#get">Getting PadLink Go</a></p></details>
-      <details><summary>Will it work on my school's Wi-Fi?</summary><p>Yes. If your school's network keeps the iPad or students' devices apart from the PC, turn on <b>Remote mode</b> in PadLink. It connects the way ordinary websites do. <a href="guide/getting-started.html#remote">How to use Remote mode</a></p></details>
-      <details><summary>Windows warned me about the app. Is it safe?</summary><p>PadLink isn't signed with a paid certificate yet, so Windows may warn the first time. Click <em>More info</em>, then <em>Run anyway</em>.</p></details>
+      <details><summary>Will it work on my school's Wi-Fi?</summary><p>Yes. PadLink in the browser always connects the way ordinary websites do. With PadLink for Windows, if your school's network keeps the iPad or students' devices apart from the PC, turn on <b>Remote mode</b>. <a href="guide/getting-started.html#remote">How to use Remote mode</a></p></details>
+      <details><summary>Windows warned me about PadLink for Windows. Is it safe?</summary><p>PadLink isn't signed with a paid certificate yet, so Windows may warn the first time. Click <em>More info</em>, then <em>Run anyway</em>.</p></details>
     </div>
   </div>
 </section>
@@ -274,7 +333,7 @@
 document.getElementById('share').addEventListener('click', async (e) => {
   const url = 'https://getpadlink.com/';
   try {
-    if (navigator.share) { await navigator.share({ title: 'PadLink', text: 'Download PadLink on my PC:', url }); return; }
+    if (navigator.share) { await navigator.share({ title: 'PadLink', text: 'PadLink for my classroom computer:', url }); return; }
     await navigator.clipboard.writeText(url);
     e.target.textContent = '✓ Link copied';
   } catch { /* the share sheet was closed */ }
