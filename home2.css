@@ -76,3 +76,21 @@
 .also li::before { content: '✓'; position: absolute; left: 0; color: var(--blue, #1690ff); font-weight: 700; }
 .also b { color: var(--ink, #0b2a4a); }
 @media (max-width: 760px) { .also { grid-template-columns: 1fr; } }
+
+/* Who makes it: a photo beside a few words, then the other app */
+.me { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 28px 64px; align-items: center; max-width: 1000px; scroll-margin-top: 90px; }
+.me-photo { display: block; width: 100%; height: auto; border-radius: 50%; }
+.me-text { min-width: 0; }
+.me h2 { text-align: left; margin: 8px 0 14px; }
+.me p { color: var(--muted); margin: 0 0 14px; }
+.me .bmc { display: inline-block; margin-top: 8px; }
+.other { display: flex; align-items: center; gap: 16px; margin-top: 28px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); text-decoration: none; }
+.other:hover { border-color: var(--blue); }
+.other img { width: 60px; height: 60px; flex: none; }
+.other b, .other small { display: block; }
+.other b { font-family: Poppins, system-ui, sans-serif; font-weight: 600; color: var(--navy); }
+.other small { font-size: 16px; line-height: 1.45; color: var(--muted); }
+.other .arrow { margin-left: auto; color: var(--blue); font-size: 22px; }
+@media (max-width: 760px) { .me { grid-template-columns: minmax(0, 1fr); } .me-photo { max-width: 220px; margin: 0 auto; } .me h2 { font-size: 28px; } }
+/* a long "how it works" link may wrap on the narrowest phones, so the page never scrolls sideways */
+@media (max-width: 360px) { .more { white-space: normal; } }

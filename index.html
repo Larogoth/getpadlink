@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://getpadlink.com/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PadLink", "url": "https://getpadlink.com/", "description": "A free classroom whiteboard made by a teacher, for Windows or Chrome on any computer. Control it from your iPad or iPhone; students join from any web browser. No accounts, no subscription.", "applicationCategory": "EducationalApplication", "operatingSystem": "Windows 10, Windows 11, ChromeOS, macOS", "image": "https://getpadlink.com/img/share.png", "downloadUrl": "https://github.com/Larogoth/PadLink-releases/releases/latest/download/PadLink.zip", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PadLink", "url": "https://getpadlink.com/", "description": "A free classroom whiteboard made by a teacher, for Windows or Chrome on any computer. Control it from your iPad or iPhone; students join from any web browser. No accounts, no subscription.", "applicationCategory": "EducationalApplication", "operatingSystem": "Windows 10, Windows 11, ChromeOS, macOS", "image": "https://getpadlink.com/img/share.png", "downloadUrl": "https://github.com/Larogoth/PadLink-releases/releases/latest/download/PadLink.zip", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Bret May", "jobTitle": "Teacher", "url": "https://getpadlink.com/#about", "image": "https://getpadlink.com/img/bret-may.webp"}}</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="home2.css">
 <script>
@@ -246,10 +246,17 @@
 </section>
 
 <section>
-  <div class="wrap about">
-    <h2>Made by a teacher</h2>
-    <p>My favorite classroom tools were spread across too many apps, so I built one place for them. It keeps growing with ideas from my own classroom.</p>
-    <a class="bmc" href="https://www.buymeacoffee.com/BretMay"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=BretMay&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Poppins&amp;outline_colour=000000&amp;coffee_colour=ffffff" alt="Buy me a coffee"></a>
+  <div class="wrap me" id="about">
+    <img class="me-photo" src="img/bret-may.webp" alt="Bret May, smiling, in a checked shirt" width="720" height="720" loading="lazy">
+    <div class="me-text">
+      <span class="eyebrow">Made by a teacher</span>
+      <h2>Hi, I'm Bret May</h2>
+      <p>I teach 5th and 6th grade science in Kentucky. Before that I mostly taught math, from 4th grade up to Algebra 1.</p>
+      <p>My favorite classroom tools were spread across too many apps, so I built one place for them. It keeps growing with ideas from my own classroom.</p>
+      <p>Outside school, I like playing with my two little ones, playing video games, and working on coding projects like this one.</p>
+      <a class="bmc" href="https://www.buymeacoffee.com/BretMay"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=BretMay&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Poppins&amp;outline_colour=000000&amp;coffee_colour=ffffff" alt="Buy me a coffee"></a>
+      <a class="other" href="https://ischeduledu.app/"><img src="img/ischeduledu.webp" alt="" width="144" height="144" loading="lazy"><span><b>I also make iSchedulEDU</b><small>A free bell schedule maker for teachers. It works out new class times for a two-hour delay, a drill or an assembly.</small></span><span class="arrow">→</span></a>
+    </div>
   </div>
 </section>
 
@@ -257,6 +264,7 @@
   <div class="wrap">
     <div>© 2026 PadLink</div>
     <nav>
+      <a href="#about">About me</a>
       <a href="guide/">Guide</a>
       <a href="schools.html">For schools</a>
       <a href="https://larogoth.github.io/PadLink-releases/privacy.html">Privacy</a>
