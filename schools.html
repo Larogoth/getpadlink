@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PadLink for schools and IT</title>
+<meta name="description" content="How PadLink handles student privacy and school networks, and what to allow in web filters.">
+<meta property="og:title" content="PadLink for schools and IT">
+<meta property="og:site_name" content="PadLink">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://getpadlink.com/img/share.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PadLink: your classroom tools, together in one free app. An iPad and the classroom whiteboard showing the same Moon phases lesson">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="How PadLink handles student privacy and school networks, and what to allow in web filters.">
+<meta property="og:url" content="https://getpadlink.com/schools.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="./"><img src="img/padlink-logo.png" alt="PadLink"></a>
+    <nav><a class="wide" href="guide/">Guide</a> <a class="btn primary small" href="./#get">Get PadLink</a></nav>
+  </div>
+</header>
+
+<main class="page">
+  <h1>For schools and IT</h1>
+  <p>PadLink runs on the teacher's own computer, and that's where the class's work stays. There are no accounts, no cloud storage, and no analytics or tracking. A small connection server helps devices find each other, but lessons don't pass through it.</p>
+
+  <h2>Student privacy</h2>
+  <ul>
+    <li>Students don't create accounts. They join with the lesson's code and pick their name from the teacher's class list.</li>
+    <li>Student boards and raised hands are kept only while the class is open, and are deleted when the teacher closes it, unless the teacher chooses one of the two below. Neither ever happens by itself.</li>
+    <li><b>Keep boards for next time</b> keeps the boards on the computer that ran the class, so students can carry on. They're deleted after 2 weeks (the teacher can choose 1 week or 30 days), and the teacher can delete them sooner. On Windows they're encrypted, and only the teacher's own Windows sign-in can open them. In a web browser they're in that browser's storage, so the device should be locked with a password. They never go in a lesson file, a backup, or to another device. Each student gets only their own board, after the teacher lets them in.</li>
+    <li><b>Save boards as a PDF</b>: the teacher saves the class's boards on their computer, with or without names. If their Documents folder syncs to OneDrive, the PDF does too.</li>
+    <li>Poll answers are kept in memory until PadLink closes or the day ends. Answers to questions the teacher prepared on a board's pages are kept on the teacher's computer until the teacher clears them, so each class can pick up where it left off. The teacher's own paired iPad can keep a copy.</li>
+    <li>A class wall (a page of students' sticky notes) is saved in the teacher's board, with who wrote each note. When the teacher saves or shares that board as a file, the wall goes out empty: no notes and no names. The teacher's own full backups keep them.</li>
+    <li>PadLink doesn't send any of this to its developer.</li>
+    <li>Class lists hold names and, if the teacher chooses, a team and seat number. The name picker remembers who was left out today, until the next day.</li>
+    <li>Google Drive: PadLink only gets the files the teacher picks, and never changes or shares anything in their Drive.</li>
+    <li>Google Classroom: a teacher can tap <b>Post to Google Classroom</b>. It opens Google's own Share page with the student link filled in, and the teacher posts it there. PadLink doesn't connect to Google Classroom and gets nothing back from it.</li>
+  </ul>
+  <p><a href="https://larogoth.github.io/PadLink-releases/privacy.html">Read the full privacy policy</a></p>
+
+  <h2>School networks</h2>
+  <ul>
+    <li><strong>Remote mode</strong> is on from the start. It connects the teacher's iPad and students' devices straight to the teacher's computer, peer to peer and encrypted end to end (WebRTC, as in video calls). No account or sign-in is needed.</li>
+    <li>PadLink's small connection server (on Cloudflare) only introduces the two sides. It passes along what they need to connect, such as their network addresses, and holds the class code while a class is open. It never gets students' names, boards or answers. It can't read or join the connection, because each device checks the computer's own key.</li>
+    <li>PadLink has no relay. If a network blocks direct (UDP) connections between devices, Remote mode can't connect there. Settings → Connecting on the PC shows what's connected right now.</li>
+    <li>On a network where devices can reach the teacher's PC, they can also open its address directly. That stays on the school's network, but it's an ordinary web connection (http) and isn't encrypted.</li>
+  </ul>
+
+  <h2>Addresses to allow in web filters</h2>
+  <p><b>Students' devices and the teacher's iPad</b></p>
+  <ul>
+    <li><code>padlink-signal.getpadlink.workers.dev</code> and <code>stun.cloudflare.com</code> (UDP 3478): Remote mode</li>
+    <li><code>padlink-app.github.io</code>: students' join page, PadLink Go, and PadLink in a web browser</li>
+  </ul>
+  <p><b>The teacher's PC, for Remote mode</b> (outgoing connections only)</p>
+  <ul>
+    <li><code>padlink-signal.getpadlink.workers.dev</code> and <code>stun.cloudflare.com</code> (UDP 3478)</li>
+  </ul>
+  <p><b>The teacher's PC, for updates</b></p>
+  <ul>
+    <li><code>github.com</code> and <code>release-assets.githubusercontent.com</code>: checking for and downloading updates</li>
+  </ul>
+  <p><b>Google Drive</b> (only if the teacher uses it)</p>
+  <ul>
+    <li><code>larogoth.github.io</code>: PadLink's page for Google's file picker</li>
+    <li>Google's own addresses: <code>accounts.google.com</code>, <code>apis.google.com</code>, <code>docs.google.com</code> and <code>www.googleapis.com</code>. In Google Workspace, IT may also need to allow PadLink in the Admin console.</li>
+  </ul>
+
+  <h2>Updates</h2>
+  <p>PadLink checks for updates by itself, and every update is checked against PadLink's own signature before it installs.</p>
+
+  <h2>Questions?</h2>
+  <p>Email <a href="mailto:getpadlink@gmail.com">getpadlink@gmail.com</a>. Teachers, principals and IT staff are all welcome to ask.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 PadLink</div>
+    <nav>
+      <a href="./">Home</a>
+      <a href="https://larogoth.github.io/PadLink-releases/privacy.html">Privacy</a>
+      <a href="feedback.html">Contact &amp; feedback</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
